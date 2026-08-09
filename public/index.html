@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#071c41">
+    <title>Pokemon Memory</title>
+    <link rel="preconnect" href="https://pokeapi.co">
+    <link rel="preconnect" href="https://raw.githubusercontent.com">
+    <link rel="stylesheet" href="/css/styles.css">
+  </head>
+  <body>
+    <main id="app" class="app-shell">
+      <section id="menu-screen" class="screen menu-screen" aria-labelledby="menu-title">
+        <header class="menu-hero">
+          <div class="menu-title-row">
+            <div class="pokeball" aria-hidden="true"></div>
+            <h1 id="menu-title">Pokemon Memory</h1>
+          </div>
+          <p>Schnapp sie dir alle</p>
+        </header>
+        <div class="generation-area">
+          <div class="section-heading">
+            <h2>Wähle dein Memory</h2>
+          </div>
+          <div class="game-carousel">
+            <button id="previous-generation-button" class="carousel-button" type="button" aria-label="Vorherige Spiele anzeigen">‹</button>
+            <div id="generation-list" class="generation-list" aria-label="Pokémon Generation auswählen"></div>
+            <button id="next-generation-button" class="carousel-button" type="button" aria-label="Weitere Spiele anzeigen">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="game-screen" class="screen game-screen is-hidden" aria-live="polite">
+        <div id="game-board" class="game-board" aria-label="Memory-Spielfeld"></div>
+        <aside class="game-sidebar" aria-label="Spielmenü">
+          <button id="end-button" class="icon-button end-button" type="button" aria-label="Spiel beenden">×</button>
+          <div class="game-progress">
+            <span class="progress-label">Gefunden</span>
+            <strong id="matched-count">0 <small>/ 32</small></strong>
+            <div class="progress-track"><span id="progress-bar"></span></div>
+          </div>
+        </aside>
+        <div id="loading-overlay" class="overlay is-hidden">
+          <div class="loader-card">
+            <div class="loader-ball" aria-hidden="true"></div>
+            <p id="loading-message">Pokémon werden gesammelt ...</p>
+            <button id="loading-back-button" class="text-button loader-back-button is-hidden" type="button">Zur Auswahl</button>
+          </div>
+        </div>
+        <div id="success-overlay" class="overlay is-hidden">
+          <div class="success-card">
+            <div id="confetti" class="confetti" aria-hidden="true"></div>
+            <div class="success-star">★</div>
+            <p class="eyebrow">Geschafft!</p>
+            <h2>Alle Paare gefunden!</h2>
+            <p id="success-message"></p>
+            <button id="play-again-button" class="primary-button" type="button">Noch einmal spielen</button>
+            <button id="choose-generation-button" class="text-button" type="button">Generation wählen</button>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/js/app.js"></script>
+  </body>
+</html>

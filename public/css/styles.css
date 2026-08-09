@@ -1,0 +1,221 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap');
+
+:root {
+  color-scheme: light;
+  font-family: 'Nunito', sans-serif;
+  background: #eaf2ff;
+  color: #0b2452;
+}
+
+* { box-sizing: border-box; }
+
+body { margin: 0; min-width: 320px; min-height: 100dvh; overflow-x: hidden; }
+
+button { font: inherit; -webkit-tap-highlight-color: transparent; }
+
+.app-shell { min-height: 100dvh; background: radial-gradient(circle at 14% 4%, #fff 0, #e7f1ff 31%, #bfd8f8 100%); }
+
+.screen { min-height: 100dvh; }
+
+.is-hidden { display: none !important; }
+
+.menu-screen { display: flex; flex-direction: column; justify-content: center; gap: clamp(34px, 6vh, 76px); min-height: 100dvh; padding: clamp(36px, 5vw, 80px) clamp(20px, 6vw, 110px); }
+
+.menu-hero { text-align: center; }
+
+.menu-title-row { display: flex; align-items: center; justify-content: center; gap: clamp(14px, 2vw, 28px); }
+
+.eyebrow { margin: 0 0 8px; color: #eb3e4f; font-family: 'Fredoka', sans-serif; font-size: 0.92rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+
+h1, h2, p { margin-top: 0; }
+
+h1, h2 { font-family: 'Fredoka', sans-serif; }
+
+h1 { margin-bottom: 8px; font-size: clamp(3.25rem, 8vw, 7.3rem); line-height: 0.9; letter-spacing: -0.06em; }
+
+.menu-title-row h1 { margin: 0; color: #ffcb05; -webkit-text-stroke: clamp(5px, 0.82vw, 14px) #2a75bb; paint-order: stroke fill; text-shadow: 0 clamp(2px, 0.35vw, 5px) 0 #173e86, 0 clamp(4px, 0.7vw, 10px) 12px rgba(10, 42, 106, 0.24); }
+
+.menu-hero p { margin: 0; color: #e74455; font-family: 'Fredoka', sans-serif; font-size: clamp(1.4rem, 3vw, 2.5rem); font-weight: 600; letter-spacing: 0.02em; }
+
+.pokeball { display: block; flex: 0 0 192px; width: 192px; height: 192px; border: 8px solid #000; border-radius: 50%; background: radial-gradient(white 16px, #000 17px 18px, white 19px 24px, #000 25px 32px, transparent 33px), linear-gradient(to bottom, red 0 80px, #000 81px 96px, white 97px 100%); box-shadow: inset -16px -8px 0 0 rgba(0, 0, 0, 0.2); animation: fall 0.5s ease-in-out 1s, shake 1.25s cubic-bezier(0.36, 0.07, 0.19, 0.97) 1.5s 3; }
+
+.generation-area { width: min(100%, 1680px); margin: 0 auto; }
+
+.section-heading { margin-bottom: clamp(15px, 2.5vw, 30px); text-align: center; }
+
+.section-heading h2 { margin: 0; font-size: clamp(1.5rem, 3.2vw, 2.45rem); }
+
+.game-carousel { display: grid; grid-template-columns: clamp(40px, 5vw, 72px) minmax(0, 1fr) clamp(40px, 5vw, 72px); align-items: center; gap: clamp(8px, 1.6vw, 25px); }
+
+.generation-list { display: flex; gap: clamp(14px, 2vw, 30px); padding: 8px 3px 20px; overflow-x: auto; scroll-behavior: smooth; scroll-snap-type: x mandatory; scrollbar-width: none; }
+
+.generation-list::-webkit-scrollbar { display: none; }
+
+.generation-button { position: relative; flex: 0 0 calc((100% - clamp(28px, 4vw, 60px)) / 3); aspect-ratio: 4 / 5; min-width: 0; padding: 0; border: clamp(3px, 0.35vw, 6px) solid #fff; border-radius: clamp(16px, 2vw, 28px); background: #0b2452; box-shadow: 0 18px 32px rgba(31, 70, 122, 0.28); cursor: pointer; overflow: hidden; scroll-snap-align: start; transition: transform 180ms ease, box-shadow 180ms ease; }
+
+.generation-button:focus-visible, .memory-card:focus-visible, .icon-button:focus-visible, .primary-button:focus-visible, .text-button:focus-visible { outline: 4px solid #f7c849; outline-offset: 3px; }
+
+.generation-button:active { transform: scale(0.97); }
+
+.generation-button img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 300ms ease; }
+
+.generation-button::after { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 52%, rgba(2, 17, 45, 0.38)); content: ''; pointer-events: none; }
+
+.cover-play-icon { position: absolute; z-index: 1; right: clamp(13px, 2vw, 24px); bottom: clamp(13px, 2vw, 24px); display: grid; place-items: center; width: clamp(38px, 5vw, 58px); aspect-ratio: 1; padding-left: 3px; border: 2px solid #fff; border-radius: 50%; background: rgba(5, 27, 66, 0.72); color: #fff; font-size: clamp(0.85rem, 1.6vw, 1.15rem); box-shadow: 0 3px 10px rgba(2, 10, 30, 0.35); }
+
+.carousel-button { display: grid; place-items: center; width: clamp(40px, 5vw, 68px); aspect-ratio: 1; padding: 0 0 4px; border: 0; border-radius: 50%; background: #fff; color: #163b71; cursor: pointer; font-family: 'Fredoka', sans-serif; font-size: clamp(2rem, 4vw, 4rem); line-height: 1; box-shadow: 0 8px 20px rgba(38, 77, 133, 0.2); transition: transform 160ms ease, background 160ms ease; }
+
+.carousel-button:active { transform: scale(0.93); }
+
+.game-screen { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) clamp(88px, 12vw, 132px); gap: clamp(10px, 2vw, 24px); height: 100dvh; padding: clamp(10px, 2.4vw, 26px); background: radial-gradient(circle at 35% 0%, #174980, #071b41 62%); }
+
+.game-board { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); grid-template-rows: repeat(8, minmax(0, 1fr)); gap: clamp(3px, 0.7vw, 10px); width: min(100%, calc((100dvh - clamp(20px, 4.8vw, 52px)) * 8 / 8)); max-height: calc(100dvh - clamp(20px, 4.8vw, 52px)); margin: auto; aspect-ratio: 1; }
+
+.memory-card { min-width: 0; min-height: 0; padding: 0; border: 0; border-radius: clamp(5px, 0.8vw, 11px); background: transparent; cursor: pointer; perspective: 900px; }
+
+.memory-card:disabled { cursor: default; }
+
+.card-inner { position: relative; display: block; width: 100%; height: 100%; transition: transform 420ms cubic-bezier(0.2, 0.7, 0.25, 1); transform-style: preserve-3d; will-change: transform; }
+
+.is-revealed .card-inner { transform: rotateY(180deg); }
+
+.card-face { position: absolute; display: grid; width: 100%; height: 100%; border: clamp(2px, 0.3vw, 4px) solid #fff; border-radius: inherit; backface-visibility: hidden; overflow: hidden; }
+
+.card-back { place-items: center; background: radial-gradient(circle at 50% 44%, #1e5998 0 20%, transparent 20%), linear-gradient(135deg, #163c75, #061634); box-shadow: inset 0 0 0 1px rgba(112, 175, 255, 0.35), 0 3px 5px rgba(2, 11, 33, 0.3); }
+
+.card-back::before, .card-back::after { position: absolute; width: 130%; height: 20%; border-top: 1px solid rgba(149, 200, 255, 0.21); border-bottom: 1px solid rgba(149, 200, 255, 0.17); content: ''; transform: rotate(-45deg); }
+
+.card-back::after { transform: rotate(45deg); }
+
+.card-back-pokeball { z-index: 1; display: block; width: 48%; aspect-ratio: 1; border: clamp(2px, 0.24vw, 3px) solid #000; border-radius: 50%; background: radial-gradient(white 8%, #000 9% 10%, white 11% 14%, #000 15% 19%, transparent 20%), linear-gradient(to bottom, red 0 42%, #000 43% 50%, white 51% 100%); box-shadow: inset -10% -5% 0 0 rgba(0, 0, 0, 0.2); }
+
+.card-front { place-items: center; padding: 0; background: linear-gradient(140deg, #ffffff, #e7f3ff); transform: rotateY(180deg); }
+
+.card-front img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 4px 3px rgba(28, 63, 113, 0.22)); }
+
+.card-type-grass { background: color-mix(in srgb, #9bcc50 84%, #9aa0a8); }
+.card-type-poison { background: color-mix(in srgb, #b97fc9 84%, #9aa0a8); }
+.card-type-fire { background: color-mix(in srgb, #fd7d24 84%, #9aa0a8); }
+.card-type-water { background: color-mix(in srgb, #4592c4 84%, #9aa0a8); }
+.card-type-bug { background: color-mix(in srgb, #557a2b 84%, #9aa0a8); }
+.card-type-flying { background: color-mix(in srgb, #3dc7ef 84%, #9aa0a8); }
+.card-type-normal { background: color-mix(in srgb, #a4acaf 84%, #9aa0a8); }
+.card-type-ground { background: color-mix(in srgb, #8d7c31 84%, #9aa0a8); }
+.card-type-fairy { background: color-mix(in srgb, #fdb9e9 84%, #9aa0a8); }
+.card-type-electric { background: color-mix(in srgb, #eed535 84%, #9aa0a8); }
+.card-type-psychic { background: color-mix(in srgb, #f366b9 84%, #9aa0a8); }
+.card-type-fighting { background: color-mix(in srgb, #ae531a 84%, #9aa0a8); }
+.card-type-dragon { background: color-mix(in srgb, #2a698b 84%, #9aa0a8); }
+.card-type-rock { background: color-mix(in srgb, #725917 84%, #9aa0a8); }
+.card-type-steel { background: color-mix(in srgb, #7c9797 84%, #9aa0a8); }
+.card-type-ghost { background: color-mix(in srgb, #7b62a3 84%, #9aa0a8); }
+.card-type-dark { background: color-mix(in srgb, #343434 84%, #9aa0a8); }
+.card-type-ice { background: color-mix(in srgb, #60c5e4 84%, #9aa0a8); }
+
+.is-matched .card-front { box-shadow: inset 0 0 0 2px #49b967; }
+
+.is-celebrating { animation: matched-card 620ms ease-out; }
+
+.game-sidebar { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: clamp(16px, 3vw, 32px); padding: clamp(3px, 1vw, 9px) 0; }
+
+.icon-button { display: grid; place-items: center; width: clamp(44px, 7vw, 62px); height: clamp(44px, 7vw, 62px); border: 0; border-radius: 17px; background: #fff; color: #143563; cursor: pointer; font-family: 'Fredoka', sans-serif; font-size: clamp(1.7rem, 4vw, 2.4rem); font-weight: 700; box-shadow: 0 6px 15px rgba(3, 19, 48, 0.26); }
+
+.icon-button:active { transform: translateY(2px); }
+
+.game-progress { width: 100%; padding: 16px 8px; border: 1px solid rgba(255, 255, 255, 0.28); border-radius: 18px; background: rgba(3, 22, 57, 0.46); color: #fff; text-align: center; }
+
+.progress-label { display: block; margin-bottom: 4px; color: #b8d6fb; font-size: clamp(0.58rem, 1.4vw, 0.75rem); font-weight: 800; text-transform: uppercase; }
+
+.game-progress strong { display: block; font-family: 'Fredoka', sans-serif; font-size: clamp(1.35rem, 3.6vw, 2.2rem); }
+
+.game-progress small { color: #b8d6fb; font-size: 0.52em; }
+
+.progress-track { width: 100%; height: 8px; margin-top: 11px; border-radius: 20px; background: rgba(255, 255, 255, 0.22); overflow: hidden; }
+
+.progress-track span { display: block; width: 0; height: 100%; border-radius: inherit; background: #f8c948; transition: width 260ms ease; }
+
+.end-button { background: #e94558; color: #fff; }
+
+.overlay { position: absolute; z-index: 4; inset: 0; display: grid; place-items: center; padding: 24px; background: rgba(3, 17, 44, 0.68); }
+
+.loader-card, .success-card { position: relative; width: min(100%, 390px); border-radius: 27px; background: #fff; box-shadow: 0 24px 55px rgba(1, 10, 30, 0.35); text-align: center; }
+
+.loader-card { padding: 34px; color: #183968; }
+
+.loader-ball { width: 46px; aspect-ratio: 1; margin: 0 auto 16px; border: 4px solid #183968; border-radius: 50%; background: linear-gradient(#ed4052 0 42%, #183968 42% 58%, #fff 58%); animation: loading 900ms linear infinite; }
+
+.loader-card p { margin: 0; font-weight: 800; }
+
+.loader-back-button { margin-bottom: -7px; }
+
+.success-card { padding: 42px 28px 30px; overflow: hidden; }
+
+.success-card h2 { margin-bottom: 8px; font-size: clamp(1.9rem, 5vw, 2.55rem); line-height: 1; }
+
+.success-card > p:not(.eyebrow) { margin-bottom: 24px; color: #5d7090; font-weight: 800; }
+
+.success-star { display: grid; place-items: center; width: 65px; aspect-ratio: 1; margin: 0 auto 17px; border-radius: 50%; background: #f8c948; color: #fff; font-size: 2.3rem; transform: rotate(10deg); }
+
+.primary-button { width: 100%; padding: 14px 20px; border: 0; border-radius: 14px; background: #e94454; color: #fff; cursor: pointer; font-weight: 800; }
+
+.text-button { margin-top: 13px; border: 0; background: transparent; color: #3465aa; cursor: pointer; font-weight: 800; }
+
+.confetti { position: absolute; inset: 0; pointer-events: none; }
+
+.confetti::before, .confetti::after { position: absolute; top: -10px; width: 9px; height: 145px; background: repeating-linear-gradient(150deg, #f7c948 0 9px, transparent 9px 22px, #ef4457 22px 31px, transparent 31px 45px, #5c9cf0 45px 54px, transparent 54px 68px); content: ''; opacity: 0.85; }
+
+.confetti::before { left: 15%; transform: rotate(14deg); }
+
+.confetti::after { right: 15%; transform: rotate(-14deg); }
+
+@keyframes matched-card { 50% { transform: scale(1.13) rotate(4deg); } }
+
+@keyframes loading { to { transform: rotate(360deg); } }
+
+@keyframes shake {
+  0% { transform: translateX(0) rotate(0); }
+  20% { transform: translateX(-10px) rotate(-20deg); }
+  30% { transform: translateX(10px) rotate(20deg); }
+  50% { transform: translateX(-10px) rotate(-10deg); }
+  60% { transform: translateX(10px) rotate(10deg); }
+  100% { transform: translateX(0) rotate(0); }
+}
+
+@keyframes fall {
+  0% { transform: translateY(-200%); }
+  60% { transform: translateY(0); }
+  80% { transform: translateY(-10%); }
+  100% { transform: translateY(0); }
+}
+
+@media (hover: hover) {
+  .generation-button:hover { box-shadow: 0 26px 38px rgba(31, 70, 122, 0.35); transform: translateY(-8px); }
+  .generation-button:hover img { transform: scale(1.04); }
+  .generation-button:hover .cover-play-icon { background: #e94454; }
+  .carousel-button:hover { background: #f8c948; transform: scale(1.06); }
+}
+
+@media (max-width: 700px) {
+  .menu-screen { justify-content: flex-start; gap: 34px; padding: 38px 16px; }
+  .menu-title-row { gap: 12px; }
+  .pokeball { flex-basis: 74px; width: 74px; height: 74px; border-width: 4px; background: radial-gradient(white 6px, #000 7px 8px, white 9px 12px, #000 13px 16px, transparent 17px), linear-gradient(to bottom, red 0 30px, #000 31px 37px, white 38px 100%); box-shadow: inset -7px -4px 0 0 rgba(0, 0, 0, 0.2); }
+  .game-carousel { grid-template-columns: 1fr; }
+  .carousel-button { display: none; }
+  .generation-list { gap: 16px; padding: 6px 6vw 24px; }
+  .generation-button { flex-basis: min(76vw, 420px); }
+  .game-screen { grid-template-columns: minmax(0, 1fr) 70px; gap: 7px; padding: 7px; }
+  .game-progress { padding: 11px 4px; border-radius: 13px; }
+  .icon-button { width: 43px; height: 43px; border-radius: 13px; }
+  .game-board { gap: 3px; }
+}
+
+@media (max-width: 480px) and (orientation: portrait) {
+  .game-screen { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) 55px; }
+  .game-board { width: min(100%, calc(100dvh - 95px)); max-height: calc(100dvh - 95px); }
+  .game-sidebar { flex-direction: row; padding: 0 4px; }
+  .game-progress { width: 112px; padding: 5px 8px; }
+  .progress-label { display: inline; margin: 0 4px 0 0; }
+  .game-progress strong { display: inline; font-size: 1.15rem; }
+  .progress-track { display: none; }
+  .icon-button { width: 42px; height: 42px; }
+}
