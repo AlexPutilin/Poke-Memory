@@ -4,23 +4,36 @@ const path = require('node:path');
 
 const port = Number(process.env.PORT) || 3000;
 const publicDirectory = path.join(__dirname, 'public');
+const fontDirectory = path.join(__dirname, 'node_modules', '@fontsource');
 const contentTypes = {
   '.css': 'text/css; charset=utf-8',
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
-  '.svg': 'image/svg+xml'
+  '.svg': 'image/svg+xml',
+  '.woff': 'font/woff',
+  '.woff2': 'font/woff2'
 };
 
 function getFilePath(requestUrl) {
   const pathName = new URL(requestUrl, 'http://localhost').pathname;
+  if (pathName.startsWith('/vendor/fonts/')) return getFontPath(pathName);
   const fileName = pathName === '/' ? 'index.html' : pathName;
   return path.join(publicDirectory, path.normalize(fileName));
 }
 
-function isPublicFile(filePath) {
-  const relativePath = path.relative(publicDirectory, filePath);
+function getFontPath(pathName) {
+  const fileName = pathName.replace('/vendor/fonts/', '');
+  return path.join(fontDirectory, path.normalize(fileName));
+}
+
+function isWithinDirectory(filePath, directory) {
+  const relativePath = path.relative(directory, filePath);
   return !relativePath.startsWith('..') && !path.isAbsolute(relativePath);
+}
+
+function isServedFile(filePath) {
+  return isWithinDirectory(filePath, publicDirectory) || isWithinDirectory(filePath, fontDirectory);
 }
 
 function sendFile(response, filePath) {
@@ -32,7 +45,7 @@ function sendFile(response, filePath) {
 
 function handleRequest(request, response) {
   const filePath = getFilePath(request.url);
-  if (!isPublicFile(filePath) || !fs.existsSync(filePath)) {
+  if (!isServedFile(filePath) || !fs.existsSync(filePath)) {
     response.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
     return response.end('Not found');
   }

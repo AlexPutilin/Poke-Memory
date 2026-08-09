@@ -7,6 +7,7 @@ Ein lokales Pokémon-Memory mit Vanilla JavaScript, HTML, CSS und der PokéAPI. 
 Voraussetzung: Node.js 18 oder neuer.
 
 ```bash
+npm ci
 npm start
 ```
 

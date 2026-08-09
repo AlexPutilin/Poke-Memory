@@ -1,5 +1,7 @@
 import { PAIR_COUNT } from './config.js';
 
+let nextInstanceId = 0;
+
 export function createDeck(pokemonCards) {
   const pairedCards = pokemonCards.flatMap(createPair);
   return shuffleCards(pairedCards);
@@ -10,7 +12,8 @@ function createPair(pokemon) {
 }
 
 function createCard(pokemon) {
-  return { ...pokemon, instanceId: crypto.randomUUID(), isMatched: false };
+  nextInstanceId += 1;
+  return { ...pokemon, instanceId: `${pokemon.id}-${nextInstanceId}`, isMatched: false };
 }
 
 function shuffleCards(cards) {
