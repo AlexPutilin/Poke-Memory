@@ -8,7 +8,7 @@ function createGenerationButton(generation, onSelect) {
   const button = document.createElement('button');
   button.className = 'generation-button';
   button.setAttribute('aria-label', `${generation.name} aus ${generation.region} starten`);
-  button.innerHTML = `<img src="${generation.cover}" alt=""><span class="cover-play-icon" aria-hidden="true">▶</span>`;
+  button.innerHTML = `<img src="${generation.cover}" alt=""><span class="cover-play-icon" aria-hidden="true"></span>`;
   button.addEventListener('click', () => onSelect(generation));
   return button;
 }
