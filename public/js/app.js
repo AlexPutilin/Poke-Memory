@@ -1,12 +1,11 @@
 import { loadRandomPokemon } from './api.js';
 import { createDeck, createGameState, canRevealCard, isPairMatch, matchSelectedCards, resetSelectedCards, revealCard } from './game.js';
-import { celebrateMatch, hideMemoryCards, hideSuccess, initializeGenerationCarousel, markMatchedCards, renderBoard, renderGenerationList, revealMemoryCard, setLoading, showLoadingError, showScreen, showSuccess, updateProgress } from './ui.js';
+import { celebrateMatch, hideMemoryCards, hideSuccess, markMatchedCards, renderBoard, renderGenerationList, revealMemoryCard, setLoading, showLoadingError, showScreen, showSuccess, updateProgress } from './ui.js';
 
 let gameState = null;
 
 function initializeApp() {
   renderGenerationList(document.querySelector('#generation-list'), startGame);
-  initializeGenerationCarousel();
   addButtonListeners();
 }
 

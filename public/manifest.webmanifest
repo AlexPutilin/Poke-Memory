@@ -1,0 +1,18 @@
+{
+  "name": "Pokemon Memory",
+  "short_name": "Poke Memory",
+  "description": "Ein Pokemon-Memory für Kinder.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#071c41",
+  "theme_color": "#071c41",
+  "icons": [
+    {
+      "src": "/assets/img/app-icon.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

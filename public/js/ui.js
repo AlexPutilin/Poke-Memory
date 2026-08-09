@@ -13,19 +13,6 @@ function createGenerationButton(generation, onSelect) {
   return button;
 }
 
-export function initializeGenerationCarousel() {
-  const previousButton = document.querySelector('#previous-generation-button');
-  const nextButton = document.querySelector('#next-generation-button');
-  previousButton.addEventListener('click', () => scrollGenerationList(-1));
-  nextButton.addEventListener('click', () => scrollGenerationList(1));
-}
-
-function scrollGenerationList(direction) {
-  const list = document.querySelector('#generation-list');
-  const distance = list.clientWidth * 0.8 * direction;
-  list.scrollBy({ left: distance, behavior: 'smooth' });
-}
-
 export function renderBoard(container, state, onCardSelect) {
   const cards = state.cards.map((card) => createMemoryCard(card, state, onCardSelect));
   container.replaceChildren(...cards);

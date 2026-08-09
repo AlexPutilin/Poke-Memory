@@ -4,7 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
     <meta name="theme-color" content="#071c41">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Pokemon Memory">
     <title>Pokemon Memory</title>
+    <link rel="icon" type="image/png" href="/assets/img/app-icon.png">
+    <link rel="apple-touch-icon" href="/assets/img/app-icon.png">
+    <link rel="manifest" href="/manifest.webmanifest">
     <link rel="stylesheet" href="/vendor/fonts/fredoka/latin-500.css">
     <link rel="stylesheet" href="/vendor/fonts/fredoka/latin-600.css">
     <link rel="stylesheet" href="/vendor/fonts/fredoka/latin-700.css">
@@ -28,9 +34,7 @@
             <h2>Wähle dein Memory</h2>
           </div>
           <div class="game-carousel">
-            <button id="previous-generation-button" class="carousel-button" type="button" aria-label="Vorherige Spiele anzeigen">‹</button>
             <div id="generation-list" class="generation-list" aria-label="Pokémon Generation auswählen"></div>
-            <button id="next-generation-button" class="carousel-button" type="button" aria-label="Weitere Spiele anzeigen">›</button>
           </div>
         </div>
       </section>
